@@ -9,14 +9,6 @@ html {
     scroll-padding-top: 100px;
 }
 
-#beranda {
-    min-height: 85vh;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    scroll-margin-top: 100px;
-}
-
 #keahlian,
 #portofolio {
     scroll-margin-top: 100px;
@@ -85,166 +77,411 @@ header {
     color: #38bdf8;
 }
 
-
+/* BERANDA / HOME */
+#beranda,
 .hero {
-    min-height: 85vh;
+    position: relative;
+    overflow: hidden;
+    min-height: 92vh;
+    padding: 100px 4%;
+    scroll-margin-top: 90px;
     display: flex;
     justify-content: center;
     align-items: center;
-    background: radial-gradient(circle at top right, #153957, #0b1120 60%);
 }
 
-.hero-content {
+.hero-bg-img {
+    position: absolute;
+    inset: 0;
     width: 100%;
-    max-width: 1100px;
+    height: 100%;
+    object-fit: cover;
+    object-position: right center;
+    z-index: 1;
+}
+
+.hero-overlay {
+    position: absolute;
+    inset: 0;
+    background:
+        linear-gradient(0deg, #101a2d 0%, rgba(16, 26, 45, 0.85) 16%, rgba(16, 26, 45, 0.35) 30%, transparent 45%),
+        linear-gradient(90deg, #0b1120 0%, rgba(11, 17, 32, 0.88) 40%, rgba(11, 17, 32, 0.08) 100%);
+    z-index: 2;
+}
+
+
+.hero-content {
+    position: relative;
+    z-index: 3;
+    width: 100%;
+    max-width: 1200px;
     display: flex;
     flex-direction: column;
     align-items: flex-start;
-}
-
-.hero-content>p {
-    color: #38bdf8;
-    font-weight: bold;
-    letter-spacing: 3px;
-    margin-bottom: 12px;
 }
 
 .hero-content h1 {
-    font-size: clamp(36px, 6vw, 68px);
+    font-size: clamp(32px, 4.5vw, 52px);
+    font-weight: 700;
     color: #ffffff;
     line-height: 1.2;
-    margin-bottom: 25px;
+    margin-bottom: 6px;
 }
 
-.Foto.profil {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 20px;
+.hero-content h3 {
+    font-size: clamp(20px, 2.5vw, 28px);
+    font-weight: 700;
+    color: #38bdf8;
+    margin-bottom: 18px;
 }
 
-.Foto.profil img {
-    width: 170px;
-    height: 170px;
-    object-fit: cover;
-    border-radius: 55%;
-    border: 4px solid #38bdf8;
-    background: #17243a;
-}
-
-.Foto.profil h2 {
-    max-width: 850px;
-    font-size: 18px;
+.hero-desc {
+    max-width: 480px;
+    font-size: 15px;
     font-weight: normal;
+    line-height: 1.65;
     color: #cbd5e1;
+    margin-bottom: 28px;
 }
 
 .hero-buttons {
     display: flex;
     flex-wrap: wrap;
-    gap: 15px;
-    margin-top: 25px;
+    gap: 16px;
 }
 
 .btn {
     display: inline-flex;
     justify-content: center;
     align-items: center;
-    padding: 12px 22px;
-    border-radius: 8px;
+    padding: 11px 26px;
+    border-radius: 6px;
     font-size: 14px;
-    font-weight: bold;
-    transition: 0.3s;
+    font-weight: 600;
+    transition: 0.3s ease;
 }
 
 .btn-primary {
     background: #38bdf8;
+    border: 2px solid #38bdf8;
     color: #0b1120;
 }
 
-.btn-secondary {
-    border: 1px solid #38bdf8;
+.btn-primary:hover {
+    background: transparent;
     color: #38bdf8;
 }
 
-.btn:hover {
-    transform: translateY(-3px);
+.btn-secondary {
+    background: transparent;
+    border: 2px solid #38bdf8;
+    color: #38bdf8;
+}
+
+.btn-secondary:hover {
+    background: #38bdf8;
+    color: #0b1120;
 }
 
 
+/* ABOUT */
 #Tentang {
     background: #101a2d;
+    padding: 80px 4%;
 }
 
-.section-title {
-    max-width: 1000px;
-    margin: auto;
+.tentang-wrapper {
+    width: 100%;
+    max-width: 1360px;
+    margin: 0 auto;
     display: flex;
     flex-direction: column;
-    gap: 22px;
+    gap: 28px;
 }
 
-.section-title h2:first-child {
+.tentang-header {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+}
+
+.tentang-badge {
+    color: #38bdf8;
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 2.5px;
+}
+
+.tentang-header h2 {
+    color: #ffffff;
+    font-size: 32px;
+}
+
+/* Bingkai Pelapis Luar Bento */
+.bento-tentang-frame {
+    width: 100%;
+    padding: 24px;
+    background: #080d1a;
+    border: 1.5px solid #263750;
+    border-radius: 24px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+    display: grid;
+    grid-template-columns: 1.25fr 1fr;
+    gap: 16px;
+}
+
+/* Gaya Dasar Kartu di Dalam Bingkai + Efek Kilau */
+.tentang-card {
+    position: relative;
+    overflow: hidden;
+    padding: 28px;
+    background: #111e32;
+    border: 1px solid #263750;
+    border-radius: 16px;
+    transition: all 0.8s ease;
+}
+
+/* Efek cahaya menyapu saat di-hover */
+.tentang-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 60%;
+    height: 100%;
+    background: linear-gradient(120deg,
+            transparent,
+            rgba(56, 189, 248, 0.12),
+            transparent);
+    transition: all 0.8s ease;
+    pointer-events: none;
+}
+
+.tentang-card:hover::before {
+    left: 130%;
+}
+
+/* Efek Hover Kartu: Ngangkat + Border Menyala + Background Lebih Terang + Radius */
+.tentang-card:hover {
+    transform: translateY(-8px);
+    background: #162640;
+    border-color: #38bdf8;
+    border-radius: 24px;
+    box-shadow: 0 15px 35px rgba(56, 189, 248, 0.22);
+}
+
+/* Efek Hover pada Teks Judul di Dalam Kartu */
+.tentang-card h3,
+.info-singkat h4 {
+    transition: color 0.5s ease;
+}
+
+.tentang-card:hover h3,
+.info-singkat:hover h4 {
+    color: #38bdf8;
+}
+
+/* Kartu Kiri (Bio Utama) */
+.tentang-card.bio-utama {
+    border-left: 4px solid #38bdf8;
+    background: linear-gradient(145deg, #15253e, #111e32);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 16px;
+}
+
+.tentang-card.bio-utama h3 {
+    color: #ffffff;
+    font-size: 22px;
+    line-height: 1.4;
+}
+
+.tentang-card.bio-utama p {
+    color: #cbd5e1;
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+.tentang-card.bio-utama strong {
+    color: #38bdf8;
+}
+
+/* Kolom Kanan */
+.tentang-kanan-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+}
+
+.label-kecil {
+    display: block;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 1.5px;
+    color: #38bdf8;
+    margin-bottom: 8px;
+}
+
+.info-singkat h4 {
+    color: #ffffff;
+    font-size: 16px;
+    margin-bottom: 4px;
+}
+
+.info-singkat p {
+    color: #94a3b8;
+    font-size: 13px;
+}
+
+/* Kotak Prestasi & Lomba (Melebar Penuh di Kolom Kanan) */
+.prestasi-box {
+    grid-column: 1 / -1;
+}
+
+.tag-prestasi-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 10px;
+}
+
+.tag-prestasi-list span {
+    background: #0b1120;
+    border: 1px solid #263750;
+    color: #e2e8f0;
+    font-size: 12.5px;
+    padding: 7px 14px;
+    border-radius: 8px;
+    cursor: default;
+    transition: all 0.4s ease;
+}
+
+.tag-prestasi-list span:hover {
+    transform: translateY(-3px) scale(1.03);
+    background: #38bdf8;
+    border-color: #38bdf8;
+    color: #0b1120;
+    font-weight: bold;
+    box-shadow: 0 6px 15px rgba(56, 189, 248, 0.3);
+}
+
+
+/* Responsif Tablet & HP */
+@media (max-width: 950px) {
+    .bento-tentang-frame {
+        grid-template-columns: 1fr;
+        padding: 18px;
+    }
+}
+
+@media (max-width: 500px) {
+    .tentang-kanan-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+/* EDUCATION */
+#Pendidikan {
+    width: 100%;
+    max-width: 1360px;
+    margin: 0 auto;
+    padding: 80px 4%;
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+}
+
+
+.judul-pendidikan {
+    text-align: center;
     color: #38bdf8;
     font-size: 32px;
 }
 
-.section-title h2:nth-child(2) {
-    font-size: 17px;
-    font-weight: normal;
-    line-height: 1.9;
-    color: #cbd5e1;
+/* KOTAK PELAPIS LUAR BENTO (Persis seperti bingkai di referensi) */
+.bento-pendidikan {
+    width: 100%;
+    padding: 28px;
+    background: #080d1a;
+    /* Lebih gelap dari background web agar bingkai kontras */
+    border: 1.5px solid #263750;
+    border-radius: 24px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
 }
 
-
-#Pendidikan {
+.bento-card {
+    position: relative;
+    overflow: hidden;
     display: flex;
     flex-direction: column;
-    gap: 20px;
-}
-
-.section-Pendidikan,
-.Section-pendidikan {
-    width: 100%;
-    max-width: 2000px;
-    margin: 0 auto;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 20px;
-}
-
-.TK,
-.SD,
-.SMP,
-.SMK {
-    flex: 280px;
-    padding: 25px;
+    justify-content: space-between;
+    padding: 26px;
     background: #111e32;
     border: 1px solid #263750;
-    border-left: 4px solid #38bdf8;
-    border-radius: 10px;
-    transition: 0.3s;
+    border-radius: 16px;
+    transition: all 0.8s ease;
 }
 
-.TK:hover,
-.SD:hover,
-.SMP:hover,
-.SMK:hover {
-    transform: translateY(-4px);
+/* Efek kilau cahaya menyapu saat hover */
+.bento-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 60%;
+    height: 100%;
+    background: linear-gradient(120deg, transparent, rgba(56, 189, 248, 0.12), transparent);
+    transition: all 0.8s ease;
+    pointer-events: none;
+}
+
+.bento-card:hover::before {
+    left: 130%;
+}
+
+/* Pakai selector ganda (.bento-pendidikan .bento-card:hover) agar menang atas .reveal.show */
+.bento-pendidikan .bento-card:hover,
+.bento-pendidikan .bento-card.reveal.show:hover {
+    transform: translateY(-8px);
+    background: #162640;
     border-color: #38bdf8;
+    border-radius: 24px;
+    box-shadow: 0 15px 35px rgba(56, 189, 248, 0.22);
 }
 
-#Pendidikan h1 {
+.bento-card h1,
+.bento-card h3 {
     font-size: 19px;
     line-height: 1.5;
     color: #ffffff;
-    margin-bottom: 12px;
+    margin-bottom: 10px;
+    transition: color 0.5s ease;
 }
 
-#Pendidikan p {
-    font-size: 14px;
-    color: #cbd5e1;
+.bento-pendidikan .bento-card:hover h1,
+.bento-pendidikan .bento-card:hover h3 {
+    color: #38bdf8;
 }
+
+.bento-pendidikan .bento-card.featured {
+    grid-column: 1 / -1;
+    border-left: 4px solid #38bdf8;
+    background: linear-gradient(145deg, #15253e, #111e32);
+}
+
+@media (max-width: 768px) {
+    .bento-pendidikan .bento-card.featured {
+        grid-column: span 1;
+    }
+}
+
 
 
 section.Keahlian {
@@ -329,19 +566,21 @@ section.Keahlian {
     --target: 85%;
 }
 
+/* PORTOFOLIO */
 #portofolio {
-    background: #111e32;
-    ;
+    background: #0b1120;
+    padding: 80px 4%;
+    scroll-margin-top: 100px;
 }
 
 .section-portofolio {
     width: 100%;
-    max-width: 1150px;
+    max-width: 1360px;
     margin: auto;
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
-    gap: 20px;
+    gap: 22px;
 }
 
 .section-portofolio>h1,
@@ -351,52 +590,115 @@ section.Keahlian {
 }
 
 .section-portofolio>h1 {
-    color: #e7e9eb;
+    color: #38bdf8;
     font-size: 32px;
 }
 
 .section-portofolio>p {
-    color: #f5f7fb;
+    color: #cbd5e1;
     margin-bottom: 15px;
 }
 
-.projek {
-    flex: 1 1 280px;
-    max-width: 360px;
+.projek,
+.projek-card {
+    position: relative;
+    overflow: hidden;
+    flex: 1 1 320px;
+    max-width: 410px;
     display: flex;
     flex-direction: column;
     align-items: flex-start;
-    padding: 25px;
+    padding: 22px;
     background: #111e32;
     border: 1px solid #263750;
-    border-radius: 12px;
-    transition: 0.3s;
+    border-radius: 16px;
+    transition: all 0.6s ease;
 }
 
-.projek:hover {
-    transform: translateY(-6px);
+.projek::before,
+.projek-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 60%;
+    height: 100%;
+    background: linear-gradient(120deg, transparent, rgba(56, 189, 248, 0.12), transparent);
+    transition: all 0.8s ease;
+    pointer-events: none;
+}
+
+.projek:hover::before,
+.projek-card:hover::before {
+    left: 130%;
+}
+
+.projek:hover,
+.projek-card:hover {
+    transform: translateY(-10px);
+    background: #162640;
     border-color: #38bdf8;
-    box-shadow: 0 10px 25px #0003;
+    border-radius: 22px;
+    box-shadow: 0 18px 36px rgba(56, 189, 248, 0.22);
 }
 
-.projek h2 {
+.gambar-projek {
+    width: 100%;
+    height: 190px;
+    object-fit: cover;
+    object-position: top;
+    border-radius: 10px;
+    margin-bottom: 16px;
+    transition: transform 0.6s ease;
+}
+
+.projek:hover .gambar-projek,
+.projek-card:hover .gambar-projek {
+    transform: scale(1.05);
+}
+
+.projek h2,
+.projek-card h2 {
     color: #ffffff;
     font-size: 20px;
-    margin-bottom: 12px;
+    margin-bottom: 10px;
+    transition: color 0.4s ease;
 }
 
-.projek p {
+.projek:hover h2,
+.projek-card:hover h2 {
+    color: #38bdf8;
+}
+
+.projek p,
+.projek-card p {
     color: #94a3b8;
     font-size: 14px;
-    margin-bottom: 20px;
+    line-height: 1.6;
+    margin-bottom: 22px;
 }
 
-.projek a {
+.projek a,
+.projek-card a {
+    display: inline-block;
+    padding: 10px 20px;
+    margin-top: auto;
+    background: transparent;
+    border: 1.5px solid #38bdf8;
     color: #38bdf8;
     font-weight: bold;
-    font-size: 14px;
-    margin-top: auto;
+    font-size: 13.5px;
+    border-radius: 8px;
+    transition: all 0.4s ease;
 }
+
+.projek a:hover,
+.projek-card a:hover {
+    background: #38bdf8;
+    color: #0b1120;
+    box-shadow: 0 6px 16px rgba(56, 189, 248, 0.35);
+}
+
 
 #kontak {
     background: #101a2d;
@@ -464,75 +766,181 @@ section.Keahlian {
     transform: translateY(0);
 }
 
-/* RESPONSIVE HP DAN TABLET */
-@media (max-width: 768px) {
-    section {
-        padding: 60px 6%;
-    }
-
-    .navbar {
-        justify-content: center;
-    }
-
-    .nav-menu {
-        gap: 12px 16px;
-    }
-
-    .nav-menu a {
-        font-size: 13px;
-    }
-
-    .hero {
-        min-height: auto;
-    }
-
-    .hero-content h1 {
-        font-size: 40px;
-    }
-
-    .Foto.profil h2 {
-        font-size: 16px;
-    }
-
-    .section-Pendidikan,
-    .Section-pendidikan {
-        flex-direction: column;
-    }
-
-    .TK,
-    .SD,
-    .SMP,
-    .SMK {
-        flex-basis: auto;
-        width: 100%;
-    }
-
-    .projek {
-        flex-basis: 100%;
-        max-width: none;
-    }
-}
-
+/* FOOTER */
 footer {
-    background: var(--black);
-    color: white;
-    padding: 50px 8%;
+    background: #080d1a;
+    border-top: 1px solid #263750;
+    color: #cbd5e1;
+    padding: 45px 6%;
 }
 
 .footer-container {
+    max-width: 1200px;
+    margin: 0 auto;
     display: flex;
     justify-content: space-around;
+    flex-wrap: wrap;
+    gap: 24px;
 }
 
 .copyright {
     text-align: center;
-    margin-top: 30px;
+    margin-top: 25px;
+    font-size: 14px;
+    color: #94a3b8;
+}
+
+@media (max-width: 1024px) {
+    section {
+        padding: 70px 5%;
+    }
+
+    #beranda,
+    .hero {
+        min-height: 90vh;
+        padding: 0 6% 65px;
+        align-items: flex-end;
+    }
+
+    /* Foto ditaruh di 68% bagian atas layar Tablet agar wajah utuh & terang */
+    .hero-bg-img {
+        height: 68%;
+        object-position: 76% 12%;
+    }
+
+    /* Gradasi halus melarutkan bagian bawah kemeja ke latar gelap #101a2d */
+    .hero-overlay {
+        background: linear-gradient(
+            180deg,
+            transparent 0%,
+            transparent 26%,
+            rgba(16, 26, 45, 0.65) 45%,
+            rgba(16, 26, 45, 0.96) 58%,
+            #101a2d 67%,
+            #101a2d 100%
+        );
+    }
+
+    .hero-content {
+        align-items: center;
+        text-align: center;
+    }
+
+    .hero-desc {
+        max-width: 560px;
+    }
+
+    .hero-buttons {
+        justify-content: center;
+    }
+
+    .bento-tentang-frame {
+        grid-template-columns: 1fr;
+    }
+
+    .projek,
+    .projek-card {
+        flex: 1 1 calc(50% - 22px);
+        max-width: none;
+    }
 }
 
 
-@media (max-width: 420px) {
+@media (max-width: 768px) {
+    section {
+        padding: 60px 5%;
+    }
+
+    .navbar {
+        padding: 10px 14px;
+        justify-content: center;
+        gap: 10px;
+    }
+
+    .logo img {
+        width: 38px;
+        height: 38px;
+    }
+
+    .nav-menu {
+        gap: 8px 12px;
+    }
+
+    .nav-menu a {
+        font-size: 12px;
+    }
+
+    #beranda,
+    .hero {
+        min-height: 92vh;
+        padding: 0 6% 45px;
+        align-items: flex-end;
+    }
+
+    .hero-bg-img {
+        height: 65%;
+        object-position: 78% 10%;
+    }
+
+    .hero-overlay {
+        background: linear-gradient(
+            180deg,
+            transparent 0%,
+            transparent 22%,
+            rgba(16, 26, 45, 0.65) 42%,
+            rgba(16, 26, 45, 0.95) 56%,
+            #101a2d 64%,
+            #101a2d 100%
+        );
+    }
+
+    .hero-content {
+        align-items: center;
+        text-align: center;
+    }
+
     .hero-content h1 {
-        font-size: 32px;
+        font-size: 30px;
+    }
+
+    .hero-content h3 {
+        font-size: 18px;
+    }
+
+    .hero-desc {
+        font-size: 14px;
+    }
+
+    .hero-buttons {
+        justify-content: center;
+        width: 100%;
+    }
+
+    .bento-pendidikan {
+        padding: 16px;
+        grid-template-columns: 1fr;
+    }
+
+    .bento-card.featured {
+        grid-column: span 1;
+    }
+
+    .projek,
+    .projek-card {
+        flex: 1 1 100%;
+        max-width: none;
+    }
+
+    .footer-container {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+}
+
+@media (max-width: 450px) {
+    .hero-content h1 {
+        font-size: 27px;
     }
 
     .hero-buttons {
@@ -544,23 +952,25 @@ footer {
         width: 100%;
     }
 
-    .nav-menu {
-        gap: 8px 12px;
+    .tentang-kanan-grid {
+        grid-template-columns: 1fr;
     }
 
-    .nav-menu a {
-        font-size: 12px;
+    .tentang-card,
+    .bento-card {
+        padding: 20px;
     }
 
-    .section-title h2:first-child,
-    .Keahlian>h1,
-    .section-portofolio>h1,
+    .tentang-header h2,
+    .judul-pendidikan,
+    .Keahlian > h1,
+    .section-portofolio > h1,
     .kontak h1 {
-        font-size: 27px;
+        font-size: 25px;
     }
 
     .item iframe {
-        height: 230px;
+        height: 220px;
     }
 }
 
@@ -576,54 +986,118 @@ footer {
     }
 }
 
-html {
-    scroll-behavior: smooth;
-}
-
-#beranda {
-    scroll-margin-top: 100px;
-}
-
-header {
-    position: sticky;
-    top: 0;
-    z-index: 1000;
-}
-
-#Keahlian {
-    scroll-margin-top: 100px;
-    scroll-behavior: smooth;
-}
-
-
-.projek-card {
-    width: 300px;
-    padding: 15px;
-    background: #1e1e1e;
-    color: white;
-    border-radius: 12px;
-    overflow: hidden;
-}
-
-.gambar-projek {
-    width: 100%;
-    height: 180px;
-    object-fit: cover;
-    object-position: top;
+/* TOMBOL HAMBURGER */
+.hamburger {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    background: transparent;
+    border: 1px solid #263750;
     border-radius: 8px;
+    color: #38bdf8;
+    cursor: pointer;
+    position: relative;
+    z-index: 1002;
     transition: 0.3s;
 }
 
-.gambar-projek:hover {
-    transform: scale(1.03);
+.hamburger:hover {
+    border-color: #38bdf8;
+    background: rgba(56, 189, 248, 0.12);
 }
 
-.projek-card a {
-    display: inline-block;
-    padding: 10px 15px;
-    margin-top: 10px;
-    background: #00bcd4;
-    color: #111;
-    text-decoration: none;
-    border-radius: 6px;
+.hamburger .icon-close {
+    display: none;
+}
+
+.hamburger.active .icon-menu {
+    display: none;
+}
+
+.hamburger.active .icon-close {
+    display: block;
+}
+
+/* BACKDROP GELAP DI BELAKANG SIDEBAR */
+.nav-backdrop {
+    display: none;
+}
+
+/* SIDEBAR MOBILE (Layar <= 768px) */
+@media (max-width: 768px) {
+    .navbar {
+        justify-content: space-between;
+        padding: 10px 18px;
+    }
+
+    .hamburger {
+        display: flex;
+    }
+
+    .nav-backdrop {
+        display: block;
+        position: fixed;
+        inset: 0;
+        background: rgba(5, 9, 20, 0.72);
+        backdrop-filter: blur(4px);
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.35s ease;
+        z-index: 1000;
+    }
+
+    .nav-backdrop.show {
+        opacity: 1;
+        pointer-events: auto;
+    }
+
+    /* Panel Sidebar dari Sisi Kanan */
+    .nav-menu {
+        position: fixed;
+        top: 0;
+        right: -280px;
+        width: 260px;
+        height: 100vh;
+        background: #0d1526;
+        border-left: 1px solid #263750;
+        box-shadow: -15px 0 40px rgba(0, 0, 0, 0.65);
+        flex-direction: column;
+        align-items: stretch;
+        justify-content: flex-start;
+        padding: 85px 18px 30px;
+        gap: 8px;
+        transition: right 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+        z-index: 1001;
+    }
+
+    .nav-menu.open {
+        right: 0;
+    }
+
+    .nav-menu li {
+        width: 100%;
+    }
+
+    /* Efek Hover & Active pada Item Sidebar */
+    .nav-menu a {
+        display: flex;
+        align-items: center;
+        padding: 13px 16px;
+        border-radius: 10px;
+        border-left: 3px solid transparent;
+        font-size: 15px;
+        font-weight: 500;
+        color: #cbd5e1;
+        transition: all 0.3s ease;
+    }
+
+    .nav-menu a:hover,
+    .nav-menu a.active {
+        background: rgba(56, 189, 248, 0.14);
+        border-left-color: #38bdf8;
+        color: #38bdf8;
+        transform: translateX(6px);
+    }
 }
