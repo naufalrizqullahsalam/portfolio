@@ -9,124 +9,154 @@
 </head>
 <header>
     <nav class="navbar">
+        <a href="#beranda" class="logo">
+            <img src="images/download (2).jpg" alt="Logo Fall Portofolio">
+        </a>
 
-        <div class="logo">
-            <img src="images/download (2).jpg" alt="Logo Fall portofolio">
-        </div>
+        <button class="hamburger" id="hamburger" aria-label="Buka Menu">
+            <svg class="icon-menu" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="3" y1="6" x2="21" y2="6"></line>
+                <line x1="3" y1="12" x2="21" y2="12"></line>
+                <line x1="3" y1="18" x2="21" y2="18"></line>
+            </svg>
+            <svg class="icon-close" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="18" y1="6" x2="6" y2="18"></line>
+                <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+        </button>
 
-        <ul class="nav-menu">
-            <li><a href="#beranda">Beranda</a></li>
-            <li><a href="#Tentang">Tentang</a></li>
-            <li><a href="#Pendidikan">pendidikan</a></li>
+        <ul class="nav-menu" id="nav-menu">
+            <li><a href="#beranda" class="active">Beranda</a></li>
+            <li><a href="#tentang">Tentang</a></li>
+            <li><a href="#pendidikan">Pendidikan</a></li>
             <li><a href="#keahlian">Keahlian</a></li>
             <li><a href="#portofolio">Portofolio</a></li>
             <li><a href="#kontak">Kontak</a></li>
         </ul>
-
     </nav>
+
+    <div class="nav-backdrop" id="nav-backdrop"></div>
 </header>
+
+
 
 <main>
 
     <section id="beranda" class="hero">
+        <img src="./images/Fall.png" alt="Naufal Rizqullah Salam" class="hero-bg-img">
+        <div class="hero-overlay"></div>
 
         <div class="hero-content">
+            <h1>Hi, I'm Naufal Rizqullah</h1>
+            <h3>Frontend Web Developer</h3>
 
-            <p>SELAMAT DATANG DI</p>
+            <p class="hero-desc">
+                Siswa SMK Darussaadah jurusan Rekayasa Perangkat Lunak (RPL). Fokus membangun website yang modern,
+                responsif, dan nyaman digunakan.
+            </p>
 
-            <h1>FALL PORTOFOLIO</h1>
+            <div class="hero-buttons">
+                <a href="#portofolio" class="btn btn-primary">Lihat Projek</a>
+                <a href="#kontak" class="btn btn-secondary">Hubungi Saya</a>
+            </div>
+        </div>
+    </section>
 
-            <div class="Foto profil">
-                <img src="images/Screenshot 2026-12-10 125601.png" alt="Fall Foto profil">
 
-                <h2>
-                    HAI SAYA NAUFAL RIZQULLAH SALAM <br>SISWA SMK DARUSSAADAH Jurusan Rekayasa Perangkat Lunak dengan
-                    Karya pengembangan Web dan Tekhnologi.
+    <section id="tentang">
+        <div class="tentang-wrapper">
+            <div class="tentang-header">
+                <span class="tentang-badge">PROFIL & PRESTASI</span>
+                <h2>Tentang Saya</h2>
+            </div>
 
-                    <div class="hero-buttons">
+            <div class="bento-tentang-frame">
 
-                        <a href="#portofolio" class="btn btn-primary">
-                            Lihat Portofolio
-                        </a>
+                <div class="tentang-card bio-utama">
+                    <h3>Siswa RPL, Public Speaker & Calon Da'i Internasional.</h3>
+                    <p>
+                        Halo! Saya <strong>Naufal Rizqullah Salam</strong>, siswa <strong>SMK Darussaadah</strong>
+                        jurusan Rekayasa Perangkat Lunak (RPL) kelahiran 8 November 2010. Saya menggabungkan
+                        ketertarikan di bidang pengembangan web dengan kemampuan komunikasi publik sebagai seorang
+                        <strong>Da'i Nasional</strong>.
+                    </p>
+                    <p>
+                        Di luar dunia koding, saya aktif mengasah mental dan fisik melalui olahraga
+                        <strong>Futsal</strong>, <strong>Badminton</strong>, serta kegiatan
+                        <strong>Kepramukaan</strong>. Saya memiliki impian besar untuk menjadi <strong>Da'i
+                            Internasional</strong> sekaligus <strong>Pemain Timnas Indonesia</strong>.
+                    </p>
+                </div>
 
-                        <a href="#kontak" class="btn btn-secondary">
-                            Hubungi Kami
-                        </a>
-
+                <div class="tentang-kanan-grid">
+                    <div class="tentang-card info-singkat">
+                        <span class="label-kecil">NAMA & KELAHIRAN</span>
+                        <h4>Naufal Rizqullah Salam</h4>
+                        <p>8 November 2010</p>
                     </div>
 
-            </div>
+                    <div class="tentang-card info-singkat">
+                        <span class="label-kecil">PENDIDIKAN & JURUSAN</span>
+                        <h4>SMK Darussaadah</h4>
+                        <p>Rekayasa Perangkat Lunak</p>
+                    </div>
 
+                    <div class="tentang-card prestasi-box">
+                        <span class="label-kecil">BAKAT & PENGALAMAN LOMBA</span>
+                        <div class="tag-prestasi-list">
+                            <span>Public Speaking (Arab & Inggris)</span>
+                            <span>Da'i Nasional</span>
+                            <span>English & Indonesian Speech Contest</span>
+                            <span>Stand Up Comedy</span>
+                            <span>Lomba Kepramukaan</span>
+                            <span>Futsal & Badminton</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
     </section>
 
-    <section id="Tentang" class="section">
 
-        <div class="section-title">
+    <section id="pendidikan">
+        <h2 class="judul-pendidikan">Riwayat Pendidikan</h2>
 
-            <h2>Tentang Saya</h2>
+        <div class="bento-pendidikan">
 
-            <h2>Saya adalah Naufal Rizqullah salam Siswa SMK DARUSSAADAH Jurusan Rekayasa Perangkat Lunak
-                Saya kelahiran 8 November Tahun 2010 dan saya memiliki bakat di publick speaking Bahasa Arab dan Bahasa
-                Inggris
-                dan saya adalah seorang DA'I Nasional dan mempunyai Bakat di bidang olahraga Futsal badminton dan
-                mempunyai bakat
-                di kepramukaan.
-                Saya pernah mengikuti Lomba stand up comedy English speak contest Indonesian speak contest dan Lomba
-                pramuka.dan Cita-Cita saya adalah
-                Ingin menjadi DA'i Internasional dan menjadi Pemain Timnas Indonesia.
-
-            </h2>
-        </div>
-    </section>
-
-    <section id="Pendidikan" class="section">
-
-        <div class="section-Pendidikan">
-            <div class="TK">
-                <h1>TK ISLAM AN NUR KOTA SERANG BANTEN</h1>
-                <p>Sekolah Taman Kanak-kanak<br>
-                    lulus dengan predikat yang baik Kelulusan Tahun:2015-2016
-                    Aktif di Bidang Gambar Menggambar
-                </p>
+            <div class="bento-card featured">
+                <h1>SMK DARUSSAADAH</h1>
+                <p>Mengambil jurusan Rekayasa Perangkat Lunak. Aktif di organisasi sekolah bagian prestasi dan
+                    ekstrakurikuler futsal.</p>
             </div>
-        </div>
 
-        <div class="Section-pendidikan">
-            <div class="TK">
-                <h1>TK ISLAM NUSANTARA KOTA SERANG BANTEN</h1>
-                <p>Sekolah Taman Kanak-kanak<br>
-                    lulus dengan predikat yang baik Kelulusan Tahun:2016-2017
-                    Aktif di Bidang Gambar Menggambar
-                </p>
+            <div class="bento-card">
+                <h1>Pondok Pesantren Darurrahmah Yapida</h1>
+                <p>Lulus dengan predikat baik (2025 - 2026). Aktif di ekstrakurikuler bola dan organisasi anggota bahasa
+                    (Language Movement Center).</p>
             </div>
-        </div>
 
-        <div class="section-Pendidikan">
-            <div class="SD">
+            <div class="bento-card">
                 <h1>SDN MEKARSARI 3 CIMANGGIS</h1>
-                <P>
-                    Sekolah Dasar<br>
-                    lulus dengan Predikat yang baik Kelulusan Tahun:2022-2023
-                    Aktif di Estrakurikuler Badminton Dan Karate
-
-                </P>
+                <p>Sekolah Dasar — Lulus dengan predikat baik (2022 - 2023). Aktif di ekstrakurikuler badminton dan
+                    karate.</p>
             </div>
 
-            <div class="SMP">
-                <h1>Pondok Pesantren Darurrahmah Yapida islamic boarding school</h1>
-                <P>
-                    lulus dengan predikat yang baik Kelulusan Tahun:2025-2026<br>
-                    Aktif di Estrakurikuler bola dan aktif di dalam organisasi Anggota Bahasa (Language Movement Center)
-                </P>
+            <div class="bento-card">
+                <h1>TK ISLAM NUSANTARA KOTA SERANG</h1>
+                <p>Taman Kanak-kanak — Lulus dengan predikat baik (2016 - 2017). Aktif di bidang menggambar.</p>
+            </div>
+
+            <div class="bento-card">
+                <h1>TK ISLAM AN NUR KOTA SERANG</h1>
+                <p>Taman Kanak-kanak — Lulus dengan predikat baik (2015 - 2016). Aktif di bidang menggambar.</p>
             </div>
         </div>
-
-        <div class="SMK DARUSSA'ADAH">
-            <h1>SMK DARUSSAADAH</h1>
-            Mengambil jurusan Rekayasa perangkat Lunak<br>
-            Aktif di organisasi Sekolah Bagian prestasi dan aktif di Estrakurikuler Futsal.
-
     </section>
+
+
+
     <section id="keahlian" class="keahlian">
         <h1>Keahlian Fall</h1>
 
@@ -249,85 +279,86 @@
 
             </div>
         </div>
+    </section>
 
-        <section id="kontak" class="section">
+    <section id="kontak" class="section">
 
-            <div class="kontak">
-                <h1>Hubungi Saya</h1>
-                <p style="text-align:center">
-                    Hubungi orang penting.
-                </p>
-
-                <div class="item">
-                    <b>📍 Alamat Rumah</b>
-                    <iframe
-                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3965.1923790956466!2d106.87798077475189!3d-6.369144793621009!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e69ec9a53375195%3A0x66fc9cab8f0780d3!2sJl.%20H.%20Sofyan%2C%20Mekarsari%2C%20Kec.%20Cimanggis%2C%20Kota%20Depok%2C%20Jawa%20Barat%2016452!5e0!3m2!1sid!2sid!4v1792847328661!5m2!1sid!2sid"
-                        width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy"
-                        referrerpolicy="strict-origin-when-cross-origin"></iframe>
-                </div>
-
-                <div class="item">
-                    <b>📱 Nomor HP</b>
-                    <p>
-                        <a href="tel:+628881744801">
-                            08881744801
-                        </a>
-                    </p>
-                </div>
-
-                <div class="item">
-                    <b>📧 Gmail</b>
-                    <p>
-                        <a href="fallmelloww@gmail.com">
-                            fallmelloww@gmail.com
-                        </a>
-                    </p>
-                </div>
-
-                <div class="item">
-                    <b>📸 Instagram</b>
-                    <p>
-                        <a href="https://www.instagram.com/fall_melloww/">
-                            @Fall_melloww
-                            <a href="https://www.instagram.com/dai_naufalrizqullahsalam/"><br>
-                                @dai_naufalrizqullahsalam
-                            </a>
-                        </a>
-                    </p>
-                </div>
-            </div>
-
-        </section>
-
-        <footer id="contact">
-
-            <div class="footer-container">
-                <div>
-                    <h3>Kontak</h3>
-
-                    <p>Depok, Indonesia</p>
-                    <p>☎ 0888-1744-801</p>
-                </div>
-
-
-                <div>
-                    <h3>Social Media</h3>
-
-                    <p>Instagram</p>
-                    <p>Facebook</p>
-                    <p>TikTok</p>
-                </div>
-
-            </div>
-
-            <p class="copyright">
-                © website ini dibuat oleh Naufal Rizqullah Salam
+        <div class="kontak">
+            <h1>Hubungi Saya</h1>
+            <p style="text-align:center">
+                Hubungi orang penting.
             </p>
 
-        </footer>
+            <div class="item">
+                <b>📍 Alamat Rumah</b>
+                <iframe
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3965.1923790956466!2d106.87798077475189!3d-6.369144793621009!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e69ec9a53375195%3A0x66fc9cab8f0780d3!2sJl.%20H.%20Sofyan%2C%20Mekarsari%2C%20Kec.%20Cimanggis%2C%20Kota%20Depok%2C%20Jawa%20Barat%2016452!5e0!3m2!1sid!2sid!4v1792847328661!5m2!1sid!2sid"
+                    width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy"
+                    referrerpolicy="strict-origin-when-cross-origin"></iframe>
+            </div>
 
-        <script src="script.js"></script>
+            <div class="item">
+                <b>📱 Nomor HP</b>
+                <p>
+                    <a href="tel:+628881744801">
+                        08881744801
+                    </a>
+                </p>
+            </div>
 
-        </body>
+            <div class="item">
+                <b>📧 Gmail</b>
+                <p>
+                    <a href="fallmelloww@gmail.com">
+                        fallmelloww@gmail.com
+                    </a>
+                </p>
+            </div>
+
+            <div class="item">
+                <b>📸 Instagram</b>
+                <p>
+                    <a href="https://www.instagram.com/fall_melloww/">
+                        @Fall_melloww
+                        <a href="https://www.instagram.com/dai_naufalrizqullahsalam/"><br>
+                            @dai_naufalrizqullahsalam
+                        </a>
+                    </a>
+                </p>
+            </div>
+        </div>
+
+    </section>
+
+    <footer id="contact">
+
+        <div class="footer-container">
+            <div>
+                <h3>Kontak</h3>
+
+                <p>Depok, Indonesia</p>
+                <p>☎ 0888-1744-801</p>
+            </div>
+
+
+            <div>
+                <h3>Social Media</h3>
+
+                <p>Instagram</p>
+                <p>Facebook</p>
+                <p>TikTok</p>
+            </div>
+
+        </div>
+
+        <p class="copyright">
+            © website ini dibuat oleh Naufal Rizqullah Salam
+        </p>
+
+    </footer>
+
+    <script src="script.js"></script>
+
+    </body>
 
 </html>
